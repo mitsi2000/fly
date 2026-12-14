@@ -1,0 +1,17 @@
+# Dead end + blocked zone, 5 drones
+nb_drones: 5
+start_hub: start 0 0 [color=green]
+hub: a 1 0
+hub: dead1 1 1 [color=gray]
+hub: dead2 1 2 [color=gray]
+hub: b 2 0 [max_drones=2]
+hub: wall 2 1 [zone=blocked color=black]
+hub: c 3 0
+end_hub: goal 4 0 [color=red]
+connection: start-a [max_link_capacity=2]
+connection: a-dead1
+connection: dead1-dead2
+connection: a-b [max_link_capacity=2]
+connection: b-wall
+connection: b-c
+connection: c-goal

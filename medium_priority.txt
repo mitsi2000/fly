@@ -1,0 +1,16 @@
+# Priority vs restricted vs normal routes, 5 drones
+nb_drones: 5
+start_hub: start 0 0 [color=green]
+hub: fast_junction 1 0 [color=blue]
+hub: fast_path 2 0 [zone=priority color=lime]
+hub: slow_path1 1 1 [zone=restricted color=red]
+hub: slow_path2 2 1 [color=orange]
+hub: merge_point 3 0 [color=yellow max_drones=2]
+end_hub: goal 4 0 [color=red]
+connection: start-fast_junction
+connection: fast_junction-fast_path
+connection: fast_path-merge_point
+connection: start-slow_path1
+connection: slow_path1-slow_path2
+connection: slow_path2-merge_point
+connection: merge_point-goal [max_link_capacity=2]

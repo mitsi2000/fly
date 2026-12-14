@@ -1,0 +1,27 @@
+# Several routes with different capacities and restricted shortcuts
+nb_drones: 12
+start_hub: start 0 0 [color=green]
+hub: gate1 1 1 [color=orange max_drones=2]
+hub: gate2 1 0 [color=orange max_drones=2]
+hub: gate3 1 -1 [color=orange]
+hub: wait1 2 1 [color=blue max_drones=3]
+hub: wait2 2 0 [color=blue max_drones=3]
+hub: fast 3 1 [zone=priority color=cyan]
+hub: shortcut 3 0 [zone=restricted color=red]
+hub: slow1 2 -1 [color=red]
+hub: slow2 3 -1 [color=red]
+hub: converge 4 0 [color=yellow max_drones=3]
+end_hub: goal 6 0 [color=green]
+connection: start-gate1 [max_link_capacity=2]
+connection: start-gate2 [max_link_capacity=2]
+connection: start-gate3
+connection: gate1-wait1 [max_link_capacity=2]
+connection: gate2-wait2 [max_link_capacity=2]
+connection: gate3-slow1
+connection: wait1-fast
+connection: wait2-shortcut
+connection: slow1-slow2
+connection: fast-converge
+connection: shortcut-converge
+connection: slow2-converge
+connection: converge-goal [max_link_capacity=3]

@@ -1,0 +1,4 @@
+nb_drones: 2
+start_hub: bad-name 0 0
+end_hub: goal 1 0
+connection: bad-name-goal
